@@ -1,71 +1,26 @@
-import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { electionPath, electionStatus, formatCountdown, formatScheduleTime, statusLabels } from '../electionData';
 
-function ElectionCard() {
-  // State to store the time remaining
-  const [timeLeft, setTimeLeft] = useState({
-    days: 1,
-    hours: 14,
-    minutes: 47,
-    seconds: 52,
-  });
-
-  // Effect to update the countdown every second
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prevTime) => {
-        let { days, hours, minutes, seconds } = prevTime;
-        seconds -= 1;
-        if (seconds < 0) {
-          seconds = 59;
-          minutes -= 1;
-        }
-        if (minutes < 0) {
-          minutes = 59;
-          hours -= 1;
-        }
-        if (hours < 0) {
-          hours = 23;
-          days -= 1;
-        }
-        return { days, hours, minutes, seconds };
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
+export default function ElectionCard({ election, now, ballot }) {
+  const status = electionStatus(election, now);
 
   return (
-    <div className=" max-w-sm xs:mx-3 xm:mx-auto my-3 bg-gradient-to-r  from-yellow-400 to-yellow-200 py-6 px-3 rounded-lg shadow-lg">
-      <h2 className="text-custom-sm font-semibold text-gray-900">2023 Presidential Election</h2>
-      <p className="text-custom-sm text-gray-700 mt-2 font-light">Total Votes</p>
-      <h1 className="text-2xl tracking-widest font-semibold text-gray-900 mt-2">475,831</h1>
-      <p className="text-sm text-gray-700 mt-2">End Time Countdown</p>
-      <div className="flex justify-between text-center mt-2">
-        <div> 
-          <p className="text-sm font-normal text-gray-700">Days</p>
-          <p className="text-xl font-semibold">{timeLeft.days}</p>
-        </div>
-        <div>
-          <p className="text-sm text-gray-700">Hours</p>
-          <p className="text-xl font-bold">{timeLeft.hours}</p>
-        </div>
-        <div>
-          <p className="text-sm text-gray-700">Minutes</p>
-          <p className="text-xl font-bold">{timeLeft.minutes}</p>
-        </div>
-        <div>
-          <p className="text-sm text-gray-700">Seconds</p>
-          <p className="text-xl font-bold">{timeLeft.seconds}</p>
-        </div>
+    <section className="ballot-panel">
+      <p className="text-yellow-300 text-sm font-semibold">{statusLabels[status]} · National election</p>
+      <h1 className="text-xl font-semibold text-slate-200 mt-2">{election.title}</h1>
+      {status === 'upcoming' && (
+        <p className="mt-3 text-sm text-slate-200">
+          Voting opens {formatScheduleTime(election.opensAt)}. Time remaining: <span role="timer" className="tabular-nums">{formatCountdown(election.opensAt - now)}</span>.
+        </p>
+      )}
+      {status === 'closed' && <p className="mt-3 text-sm text-slate-200">Voting has closed.</p>}
+      {status === 'open' && <p className="mt-3 text-sm text-slate-200">Review the candidates and confirm your selection. Practice ballots are saved in this browser.</p>}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {status === 'open' && !ballot && <Link to={electionPath('/select-candidate', election)} className="primary-action">Open ballot</Link>}
+        {ballot && <Link to={electionPath('/vote-confirmed', election)} className="primary-action">View your ballot</Link>}
+        <Link to={electionPath('/election-results', election)} className="secondary-action">View results</Link>
+        <Link to="/elections" className="secondary-action">Back to elections</Link>
       </div>
-      <Link to='/select-candidate'>        
-        <button className="mt-6 w-full bg-gradient-to-r mx-auto from-blue-500 to-black text-white py-2 rounded-lg text-lg font-semibold hover:shadow-lg">
-          Cast a vote
-        </button>
-      </Link>
-    </div>
+    </section>
   );
 }
-
-export default ElectionCard;

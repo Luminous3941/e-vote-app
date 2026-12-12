@@ -1,45 +1,48 @@
-import React from 'react';
-import Apc from '../Img/apc-logo.png'
-import { Link } from 'react-router-dom';
+import PartyLogo from './PartyLogo';
+import BallotProgress from './BallotProgress';
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { electionPath, findCandidate } from '../electionData';
 
+export default function CastVote({ election, selectedId, ballot, onSubmit }) {
+  const [confirmed, setConfirmed] = useState(false);
+  const navigate = useNavigate();
+  const candidate = findCandidate(election, selectedId);
 
-const candidates = [
-    { id: 'B', party: 'APC', },
-  ];
+  if (ballot) return <Navigate to={electionPath('/vote-confirmed', election)} replace />;
+  if (!candidate) return <Navigate to={electionPath('/select-candidate', election)} replace />;
 
-const CastVote = () =>{
-    return(
-    <div className="mt-4 bg-gray-100 mb-auto ">
-            {/* max-w-md mx-3 xm:mx-auto my-3 py-6 px-3 rounded-lg shadow-lg bg-gray-900 */}
-        <div className="max-w-md mx-3 xm:mx-auto my-3 py-6 px-1 rounded-lg shadow-lg text-white bg-gray-900">
-            <h2 className="text-sm pl-2 font-normal text-left my-4">Vote ...</h2>
-            <div className="max-w-md space-y-4 mb-14 pt-0">
-                {candidates.map((candidate) => (
-                <div key={candidate.id} className="grid justify-center items-center mx-3 border border-blue-500 bg-gradient-to-r from-blue-500 to-black rounded-lg">
-                    <p className="text-2xl text-center font-bold">{candidate.id}</p>
-                    <img
-                    src={Apc}
-                    alt={`${candidate.party} Logo`}
-                    className="w-1/3 h-20 object-contain mx-auto"
-                    />
-                    <p className="text-lg mx-auto">{candidate.party}</p>
-                    <div className='my-1'>
-                        <input className='text-transparent mr-1 ' type="checkbox" id="myCheckbox" name="myCheckbox" />
-                        <label htmlFor="myCheckbox" className='text-xs font-light'>Verify</label>
-                    </div>
-                    <div className='flex space-x-6 mt-1 mx-5 mb-7'>
-                        <Link to='/vote-confirmed' className="bg-yellow-500 text-black rounded-xl  py-2 px-6 hover:bg-yellow-600 transition duration-200">
-                        Vote
-                        </Link>
-                        <Link to='/select-candidate' className="bg-white text-black rounded-xl py-2 px-6 hover:bg-gray-200 transition duration-200">
-                        Cancel
-                        </Link>
-                    </div>
-                </div>
-             ))}
-            </div>
+  function submitBallot(event) {
+    event.preventDefault();
+    if (!confirmed) return;
+    if (!onSubmit(candidate.id)) {
+      navigate(electionPath('/election-card', election), { replace: true });
+      return;
+    }
+    navigate(electionPath('/vote-confirmed', election), { replace: true });
+  }
+
+  return (
+    <section className="ballot-panel">
+      <BallotProgress current="Review" />
+      <p className="text-sm text-yellow-300">{election.title}</p>
+      <h1 className="text-xl font-semibold mb-4">Review your ballot</h1>
+      <div className="flex items-center gap-3 p-4 rounded-lg bg-slate-800">
+        <PartyLogo candidate={candidate} />
+        <div><p className="font-semibold">{candidate.name}</p><p className="text-sm text-slate-200">{candidate.party}</p></div>
+      </div>
+      <form onSubmit={submitBallot}>
+        <label className="flex items-center gap-3 my-5">
+          <input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} required className="accent-yellow-400" />
+          I confirm my selection
+        </label>
+        <div className="flex flex-wrap gap-3">
+          <button type="submit" disabled={!confirmed} className="primary-action">
+            Submit ballot
+          </button>
+          <Link to={electionPath('/select-candidate', election)} className="secondary-action">Change candidate</Link>
         </div>
-    </div>
-    );
-};
-export default CastVote;
+      </form>
+    </section>
+  );
+}

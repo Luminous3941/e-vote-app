@@ -1,34 +1,49 @@
-import React from 'react';
-import Apc from '../Img/apc-logo.png'
-import { Link } from 'react-router-dom';
+import PartyLogo from './PartyLogo';
+import BallotProgress from './BallotProgress';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { electionPath, findCandidate } from '../electionData';
 
-const candidates = [
-  { id: 'A', party: 'APC', },
-  { id: 'B', party: 'APC', },
-  { id: 'C', party: 'APC', },
-];
+export default function CandidateSelection({ election, selectedId, onSelect, ballot }) {
+  const navigate = useNavigate();
 
-const CandidateSelection = () => {
+  if (ballot) return <Navigate to={electionPath('/vote-confirmed', election)} replace />;
+
+  function continueToReview(event) {
+    event.preventDefault();
+    if (findCandidate(election, selectedId)) navigate(electionPath('/cast-vote', election));
+  }
+
   return (
-    <div className="max-w-md mx-3 xm:mx-auto my-3 py-6 px-3 rounded-lg shadow-lg text-white bg-gray-900">
-      <Link to='/cast-vote'>
-        <h2 className="text-sm pl-1 font-normal text-left my-4">Select your candidate & proceed ...</h2>
-        <div className="space-y-4 mb-4 pt-0">
-          {candidates.map((candidate) => (
-            <div key={candidate.id} className="flex flex-col items-center mx-16 bg-gradient-to-r from-blue-500 to-black rounded-lg">
-              <p className="text-2xl text-center font-bold">{candidate.id}</p>
-              <img
-                src={Apc}
-                alt={`${candidate.party} Logo`}
-                className="w-24 h-20 object-contain mx-16"
+    <section className="ballot-panel">
+      <BallotProgress current="Select" />
+      <p className="text-sm text-yellow-300">{election.title}</p>
+      <h1 className="text-xl font-semibold mb-4">Select your candidate</h1>
+      <form onSubmit={continueToReview}>
+        <fieldset className="space-y-3">
+          <legend className="sr-only">Candidates</legend>
+          {election.candidates.map(candidate => (
+            <label key={candidate.id} className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer border-2 bg-gradient-to-r from-blue-600 to-gray-950 ${selectedId === candidate.id ? 'border-yellow-400' : 'border-transparent'}`}>
+              <input
+                type="radio"
+                name="candidate"
+                value={candidate.id}
+                checked={selectedId === candidate.id}
+                onChange={() => onSelect(candidate.id)}
+                required
+                className="accent-yellow-400"
               />
-              <p className="text-lg">{candidate.party}</p>
-            </div>
+              <span className="flex min-w-0 items-center gap-3">
+                <PartyLogo candidate={candidate} />
+                <span><strong className="block">{candidate.name}</strong><span className="text-sm text-slate-200">{candidate.party}</span></span>
+              </span>
+            </label>
           ))}
-        </div>
-      </Link>
-    </div>
+        </fieldset>
+        <button type="submit" disabled={!selectedId} className="mt-5 w-full primary-action">
+          Continue to review
+        </button>
+      </form>
+      <Link to="/elections" className="mt-4 inline-block text-yellow-300 underline">Back to elections</Link>
+    </section>
   );
-};
-
-export default CandidateSelection;
+}

@@ -1,63 +1,25 @@
-import React from 'react';
-import Apc from '../Img/apc-logo.png'
-import { Link } from 'react-router-dom';
+import ElectionSummary from '../components/ElectionSummary';
+import { electionStatus } from '../electionData';
 
-const Results = () => {
-
-    const results = {
-        candidates: [
-          {
-            party: "APC",
-            winPercent: 43.5,
-          },
-          {
-            party: "APC",
-            winPercent: 35.7,
-          },
-          {
-            party: "APC",
-            winPercent: 20.8,
-          }
-        ]
-      };
+export default function Results({ elections, now, ballots }) {
+  const publishedCount = elections.filter(election => electionStatus(election, now) === 'closed' || (electionStatus(election, now) === 'open' && election.showWhileOpen)).length;
 
   return (
-    <div className=" max-w-md mx-3 xm:mx-auto my-3 py-6 px-3 rounded-lg shadow-lg bg-gray-900">
-        <div className="relative ">
-            <div className="flex items-center bg-white px-1 rounded-lg ">
-                <button className='text-gray-400 mt-1'>
-                    <span className="material-icons">search</span>
-                </button>
-                <input className=" ml-2 p-2 outline-none" type="text" placeholder="Search"/>
-            </div>
-            <div className="my-4 block justify-between px-3">
-                {results.candidates.map((candidate, index) => (
-                <div key={index} className="bg-gradient-to-r from-blue-500 to-black my-2 p-4 rounded-xl">
-                    {/* <div className="flex justify-between items-center pb-4"> */}
-                        <Link to='/election-result' className='flex-row justify-between items-center '>
-                            <div className='flex text-white justify-between'>
-                                <h1 className="text-xs font-semibold mb-2">2019 Presidential Election</h1>
-                                <p className='text-xs'>Finished</p>
-                            </div>
-                            <div className='flex text-white items-center justify-between w-full'>
-                                <div className='w-1/2'>
-                                    <p className='text-xs font-normal'>Win Percent</p>
-                                    <p className='text-2xl font-bold tracking-widest'>{candidate.winPercent}%</p>
-                                </div>
-                                <div className='grid justify-items-end pt-3 w-1/2'>
-                                    <img src={Apc} alt={candidate.party} className="w-1/2 h-24 object-contain" />
-                                    <h3 className='mb-2 text-xs tracking-widest pl-[50%] mx-auto text-center font-bold'>{candidate.party}</h3>
-                                </div>
-                            </div>
-                        </Link>
-                    {/* </div> */}
-                </div>
-                ))}
-            </div>
-
+    <section className="page-shell page-content">
+      <header className="dark-panel grid items-end gap-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-sm font-semibold tracking-wide text-yellow-300">Nigeria · National elections</p>
+          <h1 className="page-title mt-2">Results centre</h1>
+          <p className="mt-3 max-w-xl text-slate-300">Review vote counts, party standings, and result availability across national contests.</p>
         </div>
-    </div>
+        <div className="border-t border-slate-700 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <p className="text-3xl font-bold tabular-nums text-yellow-300">{publishedCount}<span className="text-xl text-slate-300"> / {elections.length}</span></p>
+          <p className="text-sm text-slate-300">Tallies available</p>
+        </div>
+      </header>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {elections.map(election => <ElectionSummary key={election.id} election={election} now={now} ballot={ballots[election.id]} results />)}
+      </div>
+    </section>
   );
-};
-
-export default Results;
+}

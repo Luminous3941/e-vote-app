@@ -1,22 +1,15 @@
-import React from 'react';
 import votingIcon from '../Img/voting-icon.png';
-import blockchainIcon from '../Img/blockchain-icon.png';
 
-const WhatWeDo = () => {
+export default function WhatWeDo({ page = false }) {
+  const Heading = page ? 'h1' : 'h2';
   return (
-    <div className="bg-gray-800 text-white p-5 rounded-lg shadow-md max-w-4xl mx-10 lg:mx-auto my-8">
-      <h2 className="text-sm font-semibold mb-4">What we do?</h2>
-      <div className="flex justify-around items-center mb-4">
-        <img src={votingIcon} alt="Voting icon" className="h-12 w-12"/>
-        <img src={blockchainIcon} alt="Blockchain icon" className="h-12 w-12"/>
+    <section className="light-card flex flex-wrap items-start gap-4">
+      <img src={votingIcon} alt="" width="48" height="48" className="rounded-lg shrink-0" />
+      <div className="flex-1 min-w-[12rem]">
+        <Heading className="text-xl font-semibold">About E‑Vote</Heading>
+        <p className="mt-2 text-slate-700 leading-relaxed">E‑Vote is an independent portfolio project for exploring Nigeria’s national election workflow. Candidate names, schedules and tallies are illustrative. Practice ballots stay in this browser.</p>
+        <a href="https://lasiec.gov.ng/registered-political-parties/" className="mt-3 inline-block text-sm font-semibold text-blue-800 underline">Party logo source</a>
       </div>
-      <p className="text-xxs md:text-xs font-normal">
-        E-Voting is a decentralized application that implements a voting smart contract on a blockchain.
-        This is to prevent rigging and manipulation elections by providing transparency, censorship,
-        traceable and secure environment for conducting elections.
-      </p>
-    </div>
+    </section>
   );
-};
-
-export default WhatWeDo;
+}
