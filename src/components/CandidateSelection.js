@@ -1,6 +1,7 @@
+import PartyLogo from './PartyLogo';
 import BallotProgress from './BallotProgress';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { electionPath, findCandidate } from '../demoElection';
+import { electionPath, findCandidate } from '../electionData';
 
 export default function CandidateSelection({ election, selectedId, onSelect, ballot }) {
   const navigate = useNavigate();
@@ -31,7 +32,10 @@ export default function CandidateSelection({ election, selectedId, onSelect, bal
                 required
                 className="accent-yellow-400"
               />
-              <span className="font-semibold">{candidate.name}</span>
+              <span className="flex min-w-0 items-center gap-3">
+                <PartyLogo candidate={candidate} />
+                <span><strong className="block">{candidate.name}</strong><span className="text-sm text-slate-200">{candidate.party}</span></span>
+              </span>
             </label>
           ))}
         </fieldset>

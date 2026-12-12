@@ -10,7 +10,6 @@ const links = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [walletConnected, setWalletConnected] = useState(false);
   const menuButton = useRef(null);
 
   function handleKeyDown(event) {
@@ -49,9 +48,7 @@ export default function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <button type="button" aria-pressed={walletConnected} className="primary-action text-sm" onClick={() => setWalletConnected(value => !value)}>
-          {walletConnected ? 'Demo connected' : 'Demo wallet'}
-        </button>
+        <Link to="/elections" className="primary-action text-sm">Find elections</Link>
       </div>
     </header>
   );

@@ -10,8 +10,8 @@ import CastVote from './components/CastVote';
 import VoteConfirmation from './components/VoteConfirmation';
 import Navbar from './components/NavBar';
 import Footer from './components/Footer';
-import DemoResults from './components/DemoResults';
-import { ballotKey, createElections, electionPath, electionStatus, findCandidate, readBallot, readScheduleStart } from './demoElection';
+import TallyResults from './components/TallyResults';
+import { ballotKey, createElections, electionPath, electionStatus, findCandidate, readBallot, readScheduleStart } from './electionData';
 
 function Page({ children }) {
   return <div className="page-shell page-content">{children}</div>;
@@ -42,7 +42,7 @@ function ElectionRoutes({ elections, election, now }) {
     try {
       window.localStorage.setItem(key, id);
     } catch {
-      // Keep the demo usable in memory if browser storage is blocked.
+      // Keep voting usable in memory if browser storage is blocked.
     }
     setBallot(id);
     setSelectedId(null);
@@ -60,19 +60,19 @@ function ElectionRoutes({ elections, election, now }) {
   }
 
   const unavailable = <Navigate to={electionPath('/election-card', election)} replace />;
-  const closedResults = electionPath('/demo-results', elections[2]);
+  const closedResults = electionPath('/election-results', elections[2]);
 
   return (
     <Routes>
       <Route path="/" element={<Home featuredElection={elections[0]} now={now} />} />
       <Route path="/elections" element={<Elections elections={elections} now={now} />} />
-      <Route path="/results" element={<Results elections={elections} now={now} />} />
+      <Route path="/results" element={<Results elections={elections} now={now} ballots={Object.fromEntries(elections.map(item => [item.id, item.id === election.id ? ballot : readBallot(item)]))} />} />
       <Route path="/about" element={<Page><WhatWeDo page /></Page>} />
       <Route path="/election-card" element={<Page><ElectionCard election={election} now={now} ballot={ballot} /></Page>} />
       <Route path="/select-candidate" element={votingOpen ? <Page><CandidateSelection election={election} selectedId={selectedId} onSelect={setSelectedId} ballot={ballot} /></Page> : unavailable} />
       <Route path="/cast-vote" element={votingOpen ? <Page><CastVote key={selectedId} election={election} selectedId={selectedId} ballot={ballot} onSubmit={submitBallot} /></Page> : unavailable} />
       <Route path="/vote-confirmed" element={<Page><VoteConfirmation election={election} ballot={ballot} /></Page>} />
-      <Route path="/demo-results" element={<Page><DemoResults election={election} now={now} ballot={ballot} onReset={resetBallot} /></Page>} />
+      <Route path="/election-results" element={<Page><TallyResults election={election} now={now} ballot={ballot} onReset={resetBallot} /></Page>} />
       <Route path="/candidate-result" element={<Navigate to={closedResults} replace />} />
       <Route path="/election-result" element={<Navigate to={closedResults} replace />} />
     </Routes>

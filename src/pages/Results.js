@@ -1,22 +1,24 @@
-import { Link } from 'react-router-dom';
-import { electionPath, electionStatus, statusLabels } from '../demoElection';
+import ElectionSummary from '../components/ElectionSummary';
+import { electionStatus } from '../electionData';
 
-export default function Results({ elections, now }) {
+export default function Results({ elections, now, ballots }) {
+  const publishedCount = elections.filter(election => electionStatus(election, now) === 'closed' || (electionStatus(election, now) === 'open' && election.showWhileOpen)).length;
+
   return (
     <section className="page-shell page-content">
-      <h1 className="page-title">Results</h1>
+      <header className="dark-panel grid items-end gap-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-sm font-semibold tracking-wide text-yellow-300">Nigeria · National elections</p>
+          <h1 className="page-title mt-2">Results centre</h1>
+          <p className="mt-3 max-w-xl text-slate-300">Review vote counts, party standings, and result availability across national contests.</p>
+        </div>
+        <div className="border-t border-slate-700 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <p className="text-3xl font-bold tabular-nums text-yellow-300">{publishedCount}<span className="text-xl text-slate-300"> / {elections.length}</span></p>
+          <p className="text-sm text-slate-300">Tallies available</p>
+        </div>
+      </header>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {elections.map(election => (
-          <article key={election.id} className="light-card">
-            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
-              {statusLabels[electionStatus(election, now)]}
-            </span>
-            <h2 className="mt-3 text-xl font-semibold">{election.title}</h2>
-            <Link to={electionPath('/demo-results', election)} className="inline-flex min-h-11 items-center mt-3 font-semibold text-blue-800 underline" aria-label={`View results for ${election.title}`}>
-              View results
-            </Link>
-          </article>
-        ))}
+        {elections.map(election => <ElectionSummary key={election.id} election={election} now={now} ballot={ballots[election.id]} results />)}
       </div>
     </section>
   );

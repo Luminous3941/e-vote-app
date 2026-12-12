@@ -1,13 +1,14 @@
 const minute = 60_000;
 const day = 24 * 60 * minute;
 
-export const scheduleKey = 'e-vote:demo-schedule-start';
+export const scheduleKey = 'e-vote:national-schedule-start';
 export const statusLabels = { upcoming: 'Upcoming', open: 'Open', closed: 'Closed' };
 
 const candidates = [
-  { id: 'A', name: 'Candidate A' },
-  { id: 'B', name: 'Candidate B' },
-  { id: 'C', name: 'Candidate C' },
+  { id: 'A', name: 'Candidate A', initials: 'APC', party: 'All Progressives Congress', logo: '/parties/apc.webp' },
+  { id: 'B', name: 'Candidate B', initials: 'LP', party: 'Labour Party', logo: '/parties/lp.webp' },
+  { id: 'C', name: 'Candidate C', initials: 'NNPP', party: 'New Nigeria Peoples Party', logo: '/parties/nnpp.webp' },
+  { id: 'D', name: 'Candidate D', initials: 'PDP', party: 'Peoples Democratic Party', logo: '/parties/pdp.webp' },
 ];
 
 export function readScheduleStart() {
@@ -24,22 +25,24 @@ export function readScheduleStart() {
 
 export function createElections(start) {
   return [
-    { id: 'demo-campus-council', title: 'Campus Council Demo Election', candidates, showWhileOpen: true },
+    { id: 'presidential', title: 'Presidential Election', office: 'President of Nigeria', candidates, showWhileOpen: true },
     {
-      id: 'demo-student-assembly',
-      title: 'Student Assembly Demo Election',
+      id: 'national-assembly',
+      title: 'National Assembly Election',
+      office: 'Federal legislature',
       candidates,
       opensAt: start + 10 * minute,
       closesAt: start + 7 * day,
       showWhileOpen: false,
     },
     {
-      id: 'demo-community-board',
-      title: 'Community Board Demo Election',
+      id: 'presidential-archive',
+      title: 'Presidential Election Archive',
+      office: 'Illustrative national tally',
       candidates,
       opensAt: start - 2 * day,
       closesAt: start - day,
-      sampleVotes: { A: 54, B: 31, C: 15 },
+      sampleVotes: { A: 312000, B: 268000, C: 95000, D: 225000 },
     },
   ];
 }
