@@ -92,7 +92,7 @@ function AppLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="mobile-app-shell min-h-screen flex flex-col">
       <Navbar />
       <main id="page-content" className="flex-1">
         {election ? <ElectionRoutes key={election.id} elections={elections} election={election} now={now} /> : <Navigate to="/elections" replace />}
