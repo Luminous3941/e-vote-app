@@ -1,19 +1,19 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import { demoElection, findCandidate } from '../demoElection';
 
-const VoteConfirmation = () => {
+export default function VoteConfirmation({ ballot }) {
+  const candidate = findCandidate(ballot);
+  if (!candidate) return <Navigate to="/select-candidate" replace />;
+
   return (
-    <div className="grid justify-center items-center h-full   bg-white">
-      <div className="grid justify-center items-center max-w-md mt-4 mb-[90%] p-6 bg-gray-900 flex-row text-white rounded-lg" >
-        <h2 className="text- mx-auto font-semibold mb-2">Successful!!!</h2>
-        <p className="mb-2 mx-auto flex items-center">Thank you for coming!</p>
-        <p className="mb-4 mx-auto flex items-center">Your vote is recorded.</p>
-        <Link to='/elections' className="mx-auto bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600 transition duration-200">
-          Done
-        </Link>
+    <main className="max-w-md mx-3 xm:mx-auto my-3 py-6 px-4 rounded-lg shadow-lg text-white bg-gray-900">
+      <p className="text-sm text-yellow-300">{demoElection.title}</p>
+      <h1 className="text-xl font-semibold mb-3">Demo ballot confirmed</h1>
+      <p>This browser recorded one demo ballot for <strong>{candidate.name}</strong>.</p>
+      <div className="flex flex-wrap gap-3 mt-5">
+        <Link to="/demo-results" className="rounded-lg bg-yellow-400 text-gray-900 px-4 py-2 font-semibold">View demo results</Link>
+        <Link to="/elections" className="rounded-lg bg-white text-gray-900 px-4 py-2">Back to elections</Link>
       </div>
-    </div>
+    </main>
   );
-};
-
-export default VoteConfirmation;
+}
