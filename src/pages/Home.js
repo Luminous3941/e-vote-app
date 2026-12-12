@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import OngoingElect from '../components/OngoingElect';
+import ElectionSummary from '../components/ElectionSummary';
 import WhatWeDo from '../components/WhatWeDo';
 
-export default function Home() {
+export default function Home({ featuredElection, now }) {
   return (
     <div className="page-shell page-content space-y-8">
       <section className="dark-panel grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:p-10">
@@ -12,7 +12,7 @@ export default function Home() {
           <p className="mt-4 max-w-md text-slate-300 leading-relaxed">Choose a candidate, review your selection, and see how your mock ballot changes the demo results.</p>
           <Link to="/elections" className="primary-action mt-6">Browse elections</Link>
         </div>
-        <OngoingElect />
+        <ElectionSummary election={featuredElection} now={now} />
       </section>
       <WhatWeDo />
     </div>

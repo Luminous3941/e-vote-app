@@ -1,26 +1,26 @@
 import BallotProgress from './BallotProgress';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { demoElection, findCandidate } from '../demoElection';
+import { electionPath, findCandidate } from '../demoElection';
 
-export default function CandidateSelection({ selectedId, onSelect, ballot }) {
+export default function CandidateSelection({ election, selectedId, onSelect, ballot }) {
   const navigate = useNavigate();
 
-  if (ballot) return <Navigate to="/vote-confirmed" replace />;
+  if (ballot) return <Navigate to={electionPath('/vote-confirmed', election)} replace />;
 
   function continueToReview(event) {
     event.preventDefault();
-    if (findCandidate(selectedId)) navigate('/cast-vote');
+    if (findCandidate(election, selectedId)) navigate(electionPath('/cast-vote', election));
   }
 
   return (
     <section className="ballot-panel">
       <BallotProgress current="Select" />
-      <p className="text-sm text-yellow-300">{demoElection.title}</p>
+      <p className="text-sm text-yellow-300">{election.title}</p>
       <h1 className="text-xl font-semibold mb-4">Select your candidate</h1>
       <form onSubmit={continueToReview}>
         <fieldset className="space-y-3">
           <legend className="sr-only">Candidates</legend>
-          {demoElection.candidates.map(candidate => (
+          {election.candidates.map(candidate => (
             <label key={candidate.id} className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer border-2 bg-gradient-to-r from-blue-600 to-gray-950 ${selectedId === candidate.id ? 'border-yellow-400' : 'border-transparent'}`}>
               <input
                 type="radio"
