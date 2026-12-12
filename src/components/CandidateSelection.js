@@ -1,3 +1,4 @@
+import BallotProgress from './BallotProgress';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { demoElection, findCandidate } from '../demoElection';
 
@@ -12,7 +13,8 @@ export default function CandidateSelection({ selectedId, onSelect, ballot }) {
   }
 
   return (
-    <main className="max-w-md mx-3 xm:mx-auto my-3 py-6 px-4 rounded-lg shadow-lg text-white bg-gray-900">
+    <section className="ballot-panel">
+      <BallotProgress current="Select" />
       <p className="text-sm text-yellow-300">{demoElection.title}</p>
       <h1 className="text-xl font-semibold mb-4">Select your candidate</h1>
       <form onSubmit={continueToReview}>
@@ -33,11 +35,11 @@ export default function CandidateSelection({ selectedId, onSelect, ballot }) {
             </label>
           ))}
         </fieldset>
-        <button type="submit" disabled={!selectedId} className="mt-5 w-full rounded-lg bg-yellow-400 text-gray-900 px-4 py-2 font-semibold disabled:opacity-50">
+        <button type="submit" disabled={!selectedId} className="mt-5 w-full primary-action">
           Continue to review
         </button>
       </form>
       <Link to="/elections" className="mt-4 inline-block text-yellow-300 underline">Back to elections</Link>
-    </main>
+    </section>
   );
 }

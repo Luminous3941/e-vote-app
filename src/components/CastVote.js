@@ -1,3 +1,4 @@
+import BallotProgress from './BallotProgress';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { demoElection, findCandidate } from '../demoElection';
@@ -18,7 +19,8 @@ export default function CastVote({ selectedId, ballot, onSubmit }) {
   }
 
   return (
-    <main className="max-w-md mx-3 xm:mx-auto my-3 py-6 px-4 rounded-lg shadow-lg text-white bg-gray-900">
+    <section className="ballot-panel">
+      <BallotProgress current="Review" />
       <p className="text-sm text-yellow-300">{demoElection.title}</p>
       <h1 className="text-xl font-semibold mb-4">Review your ballot</h1>
       <p className="p-4 rounded-lg bg-gradient-to-r from-blue-600 to-gray-950 font-semibold">{candidate.name}</p>
@@ -28,12 +30,12 @@ export default function CastVote({ selectedId, ballot, onSubmit }) {
           I confirm this demo selection
         </label>
         <div className="flex flex-wrap gap-3">
-          <button type="submit" disabled={!confirmed} className="rounded-lg bg-yellow-400 text-gray-900 px-4 py-2 font-semibold disabled:opacity-50">
+          <button type="submit" disabled={!confirmed} className="primary-action">
             Submit demo ballot
           </button>
-          <Link to="/select-candidate" className="rounded-lg bg-white text-gray-900 px-4 py-2">Change candidate</Link>
+          <Link to="/select-candidate" className="secondary-action">Change candidate</Link>
         </div>
       </form>
-    </main>
+    </section>
   );
 }

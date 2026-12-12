@@ -54,22 +54,24 @@ const LayOut = () => {
   }
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Router>
         <Navbar/>
-        <Routes>
+        <main id="page-content" className="flex-1">
+          <Routes>
             <Route path='/' element={<Home/>}></Route>
             <Route path='/elections' element={<Elections/>}></Route>
             <Route path='/results' element={<Results/>}></Route>
-            <Route path='/about' element={<WhatWeDo/>}></Route>
-            <Route path='/election-card' element={<ElectionCard/>}></Route>
-            <Route path='/select-candidate' element={<CandidateSelection selectedId={selectedId} onSelect={setSelectedId} ballot={ballot}/>}></Route>
-            <Route path='/cast-vote' element={<CastVote key={selectedId} selectedId={selectedId} ballot={ballot} onSubmit={submitBallot}/>}></Route>
-            <Route path='/vote-confirmed' element={<VoteConfirmation ballot={ballot}/>}></Route>
-            <Route path='/demo-results' element={<DemoResults ballot={ballot} onReset={resetBallot}/>} />
-            <Route path='/candidate-result' element={<ElectionResults/>}></Route>
-            <Route path='/election-result' element={<ElectionResults/>}></Route>
-        </Routes>
+            <Route path='/about' element={<div className="page-shell page-content"><WhatWeDo page /></div>}></Route>
+            <Route path='/election-card' element={<div className="page-shell page-content"><ElectionCard/></div>}></Route>
+            <Route path='/select-candidate' element={<div className="page-shell page-content"><CandidateSelection selectedId={selectedId} onSelect={setSelectedId} ballot={ballot}/></div>}></Route>
+            <Route path='/cast-vote' element={<div className="page-shell page-content"><CastVote key={selectedId} selectedId={selectedId} ballot={ballot} onSubmit={submitBallot}/></div>}></Route>
+            <Route path='/vote-confirmed' element={<div className="page-shell page-content"><VoteConfirmation ballot={ballot}/></div>}></Route>
+            <Route path='/demo-results' element={<div className="page-shell page-content"><DemoResults ballot={ballot} onReset={resetBallot}/></div>} />
+            <Route path='/candidate-result' element={<div className="page-shell page-content"><ElectionResults/></div>}></Route>
+            <Route path='/election-result' element={<div className="page-shell page-content"><ElectionResults/></div>}></Route>
+          </Routes>
+        </main>
         <Footer/>
       </Router>
     </div>
